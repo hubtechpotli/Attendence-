@@ -20,7 +20,8 @@ function itemSheet(items: Awaited<ReturnType<typeof itemRows>>): SheetSpec {
 
 export async function GET(req: Request, { params }: { params: Promise<{ kind: string }> }) {
   const v = await getViewer();
-  if (!v) return Response.redirect(new URL("/login?ended=1", process.env.BETTER_AUTH_URL || req.url), 303);
+  // Relative, because behind Render the request carries an internal address.
+  if (!v) return new Response(null, { status: 303, headers: { Location: "/login?ended=1" } });
   const { kind } = await params;
   const q = new URL(req.url).searchParams;
   const today = istDate(clock());

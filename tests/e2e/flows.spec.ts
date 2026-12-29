@@ -49,6 +49,8 @@ test("the server clock decides late, closed and locked", async ({ page }) => {
 });
 
 test("an employee cannot reach admin pages, exports or other people's payslips", async ({ page }) => {
+  const signedOut = await page.request.get("/api/export/payroll?month=2026-10", { maxRedirects: 0 });
+  expect(signedOut.headers().location, "no host, so it works behind a proxy").toBe("/login?ended=1");
   await signInEmployee(page, "neha");
   for (const p of ["/admin", "/admin/payroll", "/admin/employees", "/admin/audit", "/team"]) {
     await page.goto(p);
