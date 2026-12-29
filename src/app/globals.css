@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "@fontsource-variable/noto-sans-devanagari";
+
+/* ---------- tokens ---------- */
+:root {
+  color-scheme: light;
+  --bg: #e9ecef;
+  --bg-end: #cfdbe3;
+  --surface: #ffffff;
+  --surface-2: #f3f5f7;
+  --ink: #0e0e10;
+  --muted: #5c636e;
+  --line: #e2e6ea;
+  --accent: #eef25c;
+  --accent-warm: #f7c948;
+  --on-accent: #0e0e10;
+  --on-accent-muted: #55570f;
+  --primary: #0e0e10;
+  --on-primary: #ffffff;
+  --track: #0e0e10;
+
+  --green: #1f9d5c;   --green-soft: #ddf3e6;   --green-text: #12663a;
+  --amber: #e79f0c;   --amber-soft: #fdeecb;   --amber-text: #7d4e00;
+  --orange: #ee6f2d;  --orange-soft: #fde4d6;  --orange-text: #96380a;
+  --red: #e5352b;     --red-soft: #fde0de;     --red-text: #b01f17;
+  --blue: #2f6fed;    --blue-soft: #dfe9fe;    --blue-text: #1c4db4;
+  --violet: #7a5ae0;  --violet-soft: #e9e3fc;  --violet-text: #5233b8;
+  --teal: #0f8f9c;    --teal-soft: #d6f1f3;    --teal-text: #0a5c65;
+  --grey: #9aa3ae;    --grey-soft: #e9ecef;    --grey-text: #555c66;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1113; --bg-end: #141b20; --surface: #1a1d20; --surface-2: #24282c; --ink: #f2f3f4; --muted: #a3abb4; --line: #2d3237;
+    --primary: #f2f3f4; --on-primary: #0e0e10; --track: #000000;
+    --green-soft: #143524; --green-text: #7fdca8; --amber-soft: #3a2b08; --amber-text: #f5c45a; --orange-soft: #41210f; --orange-text: #f9a77c;
+    --red: #f0564d; --red-soft: #431a17; --red-text: #ff9a93; --blue: #5b8ff5; --blue-soft: #172b52; --blue-text: #9dbdff; --violet: #9a80f0; --violet-soft: #2c2250; --violet-text: #c5b5ff;
+    --teal-soft: #0d3438; --teal-text: #7adbe4; --grey: #6d757f; --grey-soft: #272b30; --grey-text: #b3bac2;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1113; --bg-end: #141b20; --surface: #1a1d20; --surface-2: #24282c; --ink: #f2f3f4; --muted: #a3abb4; --line: #2d3237;
+  --primary: #f2f3f4; --on-primary: #0e0e10; --track: #000000;
+  --green-soft: #143524; --green-text: #7fdca8; --amber-soft: #3a2b08; --amber-text: #f5c45a; --orange-soft: #41210f; --orange-text: #f9a77c;
+  --red: #f0564d; --red-soft: #431a17; --red-text: #ff9a93; --blue: #5b8ff5; --blue-soft: #172b52; --blue-text: #9dbdff; --violet: #9a80f0; --violet-soft: #2c2250; --violet-text: #c5b5ff;
+  --teal-soft: #0d3438; --teal-text: #7adbe4; --grey: #6d757f; --grey-soft: #272b30; --grey-text: #b3bac2;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-on-accent-muted: var(--on-accent-muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-track: var(--track);
+  --color-green: var(--green);   --color-green-soft: var(--green-soft);   --color-green-text: var(--green-text);
+  --color-amber: var(--amber);   --color-amber-soft: var(--amber-soft);   --color-amber-text: var(--amber-text);
+  --color-orange: var(--orange); --color-orange-soft: var(--orange-soft); --color-orange-text: var(--orange-text);
+  --color-red: var(--red);       --color-red-soft: var(--red-soft);       --color-red-text: var(--red-text);
+  --color-blue: var(--blue);     --color-blue-soft: var(--blue-soft);     --color-blue-text: var(--blue-text);
+  --color-violet: var(--violet); --color-violet-soft: var(--violet-soft); --color-violet-text: var(--violet-text);
+  --color-teal: var(--teal);     --color-teal-soft: var(--teal-soft);     --color-teal-text: var(--teal-text);
+  --color-grey: var(--grey);     --color-grey-soft: var(--grey-soft);     --color-grey-text: var(--grey-text);
+  --radius-card: 28px;
+  --radius-input: 16px;
+  --font-sans: var(--font-geist-sans), "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-rise: rise 220ms var(--ease-out);
+  --animate-sheet: sheet 240ms var(--ease-out);
+  --animate-fade: fade 180ms ease-out;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes sheet { from { transform: translateY(100%); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes shimmer { 50% { opacity: 0.45; } }
+
+@layer base {
+  html { background: var(--bg); -webkit-tap-highlight-color: transparent; }
+  body {
+    min-height: 100dvh;
+    background: linear-gradient(180deg, var(--bg) 0, var(--bg) 60vh, var(--bg-end) 100%);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.45;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, a, input, select, textarea { font: inherit; letter-spacing: inherit; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.022em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+}
+
+@utility tnum { font-variant-numeric: tabular-nums; }
+@utility press { transition: transform 150ms var(--ease-out), background-color 150ms, opacity 150ms; &:active:not(:disabled) { transform: scale(0.975); } }
+@utility scroll-x { overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility card { background: var(--surface); border-radius: var(--radius-card); }
+/* The one loud surface. A single warm band crosses the lime, like low sun through a window. */
+@utility highlight { background: linear-gradient(112deg, var(--accent) 0 52%, color-mix(in oklab, var(--accent-warm) 62%, var(--accent)) 68%, var(--accent) 86%); color: var(--on-accent); border-radius: var(--radius-card); }
+@utility hatch { background-image: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, currentColor 14%, transparent) 4px 5px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
