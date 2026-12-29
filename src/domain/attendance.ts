@@ -23,7 +23,7 @@ export function dayKind(date: DateStr, s: Pick<Settings, "weeklyOffs">, holidays
 export type CheckInWindow = "before" | "open" | "closed";
 
 /** Opens at the opening second. 11:59:59 is in, 12:00:00 is out. */
-export function checkInWindow(now: Date, s: Settings): CheckInWindow {
+export function checkInWindow(now: Date, s: Pick<Settings, "checkInOpen" | "checkInClose">): CheckInWindow {
   const t = istSeconds(now);
   if (t < hmToSeconds(s.checkInOpen)) return "before";
   return t < hmToSeconds(s.checkInClose) ? "open" : "closed";
@@ -34,7 +34,7 @@ function isAfterMinute(now: Date, hm: string) {
   return istSeconds(now) >= hmToSeconds(hm) + 60;
 }
 
-export function classifyCheckIn(now: Date, kind: DayKind, s: Settings): { status: DayStatus; isLate: boolean } {
+export function classifyCheckIn(now: Date, kind: DayKind, s: Pick<Settings, "onTimeUntil" | "halfDayAfter">): { status: DayStatus; isLate: boolean } {
   if (kind !== "working") return { status: "extra_day", isLate: false };
   const isLate = isAfterMinute(now, s.onTimeUntil);
   if (isAfterMinute(now, s.halfDayAfter)) return { status: "half_day", isLate };
