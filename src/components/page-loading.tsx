@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/kit";
 
-export default function Loading() {
+export function PageLoading() {
   return (
     <div role="status" aria-label="Loading" className="space-y-3">
       <Skeleton className="h-12 w-56 rounded-2xl" />

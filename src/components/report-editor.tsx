@@ -84,7 +84,7 @@ export function ReportEditor({ date, options, initial, previous = [], forUser, o
   return (
     <div className="grid items-start gap-3 lg:grid-cols-[1.05fr_1fr]">
       <Card>
-        <CardTitle action={!forUser && <Button variant="soft" size="sm" onClick={copy} aria-label={t("report.copy")}><Copy /> <span className="hidden sm:inline">{t("report.copy")}</span><span className="sm:hidden">Copy last</span></Button>}>{t("report.brand")}</CardTitle>
+        <CardTitle action={!forUser && <Button variant="soft" size="sm" onClick={copy} aria-label={t("report.copy")}><Copy /> <span className="hidden sm:inline">{t("report.copy")}</span><span className="sm:hidden">{t("report.copyShort")}</span></Button>}>{t("report.brand")}</CardTitle>
         <div className="scroll-x -mx-5 flex gap-2 px-5 pb-1 sm:-mx-6 sm:px-6" role="radiogroup" aria-label={t("report.brand")}>
           {[...options.brands, { id: null, name: t("report.noBrand"), color: "" }].map((b) => (
             <button key={b.id ?? "none"} type="button" role="radio" aria-checked={brand === b.id} onClick={() => setBrand(b.id)} className={cn("press flex h-11 shrink-0 items-center gap-2 rounded-full px-4 font-medium", brand === b.id ? "bg-primary text-on-primary" : "bg-surface-2")}>
@@ -143,14 +143,14 @@ function ItemRow({ row: r, name, brand, proof, onPatch, onRemove }: { row: Row; 
   const [up, setUp] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const needs = proof && r.quantity > 0 && !r.proofUrl && !r.proofFileId;
-  const small = "press flex h-11 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium";
+  const small = "press flex h-11 min-w-9 items-center justify-center gap-1 rounded-full px-2 text-[13px] font-medium";
   return (
     <li className="py-3 first:pt-0">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0"><p className="leading-tight font-medium">{name}</p><p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-muted"><BrandDot color={brand?.color ?? null} className="size-2" /> {brand?.name ?? t("report.noBrand")}</p></div>
         <Stepper label={name} value={r.quantity} onChange={(quantity) => onPatch({ quantity })} />
       </div>
-      <div className="-ml-3 flex flex-wrap items-center">
+      <div className="-mx-2 flex flex-wrap items-center">
         <button type="button" aria-expanded={open === "link"} onClick={() => setOpen(open === "link" ? null : "link")} className={cn(small, needs ? "text-red-text" : r.proofUrl ? "text-ink" : "text-muted")}><Link2 className="size-4" /> {needs ? t("report.linkRequired") : t("report.link")}</button>
         <button type="button" disabled={up} onClick={() => (r.proofFileId ? onPatch({ proofFileId: null }) : file.current?.click())} className={cn(small, r.proofFileId ? "text-green-text" : "text-muted", up && "animate-shimmer")}>{r.proofFileId ? <X className="size-4" /> : <ImagePlus className="size-4" />} {t("report.screenshot")}</button>
         <button type="button" aria-expanded={open === "note"} onClick={() => setOpen(open === "note" ? null : "note")} className={cn(small, r.note ? "text-ink" : "text-muted")}><MessageSquareText className="size-4" /> {t("report.addNote")}</button>

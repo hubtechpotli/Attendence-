@@ -1,7 +1,7 @@
 "use client";
 import { Ellipsis, Search } from "lucide-react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import { Logo } from "@/components/logo";
@@ -133,9 +133,11 @@ function SideLink({ item: n, active, badges }: { item: NavItem; active: boolean;
 
 const tab = "press relative flex min-h-14 w-full flex-col items-center justify-center gap-0.5 rounded-2xl text-[11.5px] font-medium";
 function TabFace({ icon: Icon, label, active, badge }: { icon: NavItem["icon"]; label: string; active: boolean; badge: number }) {
+  // Lights up the tapped tab while its page is on the way.
+  const { pending } = useLinkStatus();
   return (
     <>
-      <span className={cn("relative flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-150", active && "bg-primary text-on-primary")}>
+      <span className={cn("relative flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-150", active ? "bg-primary text-on-primary" : pending && "bg-surface-2 text-ink")}>
         <Icon className="size-[21px]" strokeWidth={1.9} />
         <Count n={badge} className="absolute -top-0.5 right-1 h-[18px] min-w-[18px] px-1 text-[11px]" />
       </span>
