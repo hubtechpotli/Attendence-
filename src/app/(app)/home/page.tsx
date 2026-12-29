@@ -53,7 +53,7 @@ export default async function HomePage() {
     <div className="space-y-3">
       <header className="flex items-center justify-between gap-4 px-1 pb-1">
         <div className="min-w-0">
-          <p className="text-muted">{t(hour < 12 ? "greet.morning" : hour < 17 ? "greet.afternoon" : "greet.evening")}, {formatDate(today, { weekday: "long", day: "numeric", month: "long" }, v.locale)}</p>
+          <p className="text-muted">{t(hour < 12 ? "greet.morning" : hour < 17 ? "greet.afternoon" : "greet.evening")}, {formatDate(today, { weekday: "short", day: "numeric", month: "short" }, v.locale)}</p>
           <h1 className="truncate text-[28px] leading-tight">{v.name.split(" ")[0]}</h1>
         </div>
         <Link href="/profile" aria-label={t("nav.profile")} className="press rounded-full lg:hidden"><Avatar name={v.name} image={v.image} size={48} /></Link>

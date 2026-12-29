@@ -7,7 +7,7 @@ import { sessions, twoFactors } from "@/db/schema";
 import { isAdminRole } from "@/domain/roles";
 import { formatDateTime } from "@/domain/time";
 import { createT } from "@/i18n";
-import { describeDevice } from "@/lib/ua";
+import { describeDevice, showIp } from "@/lib/ua";
 import { requireViewer } from "@/server/viewer";
 
 export const metadata: Metadata = { title: "Password and security" };
@@ -29,7 +29,7 @@ export default async function SecurityPage() {
         </div>
         <Card>
           <CardTitle>{t("profile.devices")}</CardTitle>
-          <Devices list={list.map((s) => ({ id: s.id, device: describeDevice(s.userAgent), sub: `Signed in ${formatDateTime(s.createdAt, v.locale)}${s.ipAddress ? `, ${s.ipAddress}` : ""}`, current: s.id === v.sessionId }))} />
+          <Devices list={list.map((s) => ({ id: s.id, device: describeDevice(s.userAgent), sub: `Signed in ${formatDateTime(s.createdAt, v.locale)}${showIp(s.ipAddress)}`, current: s.id === v.sessionId }))} />
         </Card>
       </div>
     </>

@@ -29,7 +29,7 @@ export function Switch({ checked, onChange, label, hint, disabled }: { checked: 
         <span className="block font-medium">{label}</span>
         {hint && <span className="block text-[13px] text-muted">{hint}</span>}
       </label>
-      <RSwitch.Root id={id} checked={checked} onCheckedChange={onChange} disabled={disabled} className="relative h-8 w-13 shrink-0 rounded-full bg-grey transition-colors duration-150 data-[state=checked]:bg-green disabled:opacity-50">
+      <RSwitch.Root id={id} checked={checked} onCheckedChange={onChange} disabled={disabled} className="relative h-8 w-13 shrink-0 before:absolute before:-inset-2 rounded-full bg-grey transition-colors duration-150 data-[state=checked]:bg-green disabled:opacity-50">
         <RSwitch.Thumb className="block size-6 translate-x-1 rounded-full bg-white transition-transform duration-150 ease-out data-[state=checked]:translate-x-6" />
       </RSwitch.Root>
     </div>

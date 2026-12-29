@@ -101,7 +101,7 @@ export function ReportEditor({ date, options, initial, previous = [], forUser, o
               const n = rows.filter((r) => r.activityTypeId === a.id && r.brandId === brand).reduce((s, r) => s + r.quantity, 0);
               return (
                 <button key={a.id} type="button" onClick={() => add(a.id, a.brandRequired)} className={cn("press flex min-h-16 items-center justify-between gap-2 rounded-[20px] px-4 py-2 text-left leading-tight", n ? "bg-primary text-on-primary" : "bg-surface-2 hover:bg-line")}>
-                  <span className="min-w-0"><span className="font-medium">{a.name}</span>{a.target && <span className={cn("block text-[13px]", n ? "opacity-75" : "text-muted")}>{t("report.target", { n: a.target })}</span>}</span>
+                  <span className="min-w-0"><span className="font-medium">{a.name.replaceAll("/", "/\u200b")}</span>{a.target && <span className={cn("block text-[13px]", n ? "opacity-75" : "text-muted")}>{t("report.target", { n: a.target })}</span>}</span>
                   {n ? <span className="tnum text-lg font-semibold">{n}</span> : <Plus className="size-5 shrink-0 text-muted" aria-hidden />}
                 </button>
               );

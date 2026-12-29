@@ -24,7 +24,7 @@ export function PageHeader({ title, hint, children, back }: { title: ReactNode; 
   return (
     <header className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-1">
       <div className="min-w-0">
-        {back && <Link href={back.href} className="-ml-1 mb-1 inline-flex min-h-8 items-center gap-1 rounded-full px-1 text-sm text-muted hover:text-ink"><span aria-hidden>←</span> {back.label}</Link>}
+        {back && <Link href={back.href} className="-ml-1 inline-flex min-h-11 items-center gap-1 rounded-full px-1 text-sm text-muted hover:text-ink"><span aria-hidden>←</span> {back.label}</Link>}
         <h1 className="text-[26px] leading-tight sm:text-[30px]">{title}</h1>
         {hint && <p className="mt-1 text-muted">{hint}</p>}
       </div>

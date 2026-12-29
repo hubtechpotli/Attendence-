@@ -1,0 +1,26 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": true,
+    "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo.check",
+    "types": [
+      "node",
+      "next",
+      "next/image-types/global"
+    ]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "*.ts",
+    "*.mts"
+  ],
+  "exclude": [
+    "next-env.d.ts",
+    "node_modules",
+    ".next",
+    "android"
+  ]
+}

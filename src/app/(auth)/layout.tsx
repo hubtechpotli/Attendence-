@@ -8,7 +8,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       <aside className="highlight relative flex min-h-44 flex-col justify-between overflow-hidden p-6 lg:p-10">
         <Logo />
         {/* The working day as an arc: the same dial people see on Home. */}
-        <svg aria-hidden viewBox="0 0 400 210" className="pointer-events-none absolute -right-16 -bottom-6 w-80 opacity-90 lg:static lg:mx-auto lg:my-auto lg:w-full lg:max-w-md">
+        <svg aria-hidden viewBox="0 0 400 210" className="pointer-events-none absolute -right-10 bottom-0 w-44 lg:static lg:mx-auto lg:my-auto lg:w-full lg:max-w-md">
           <path d="M20 200a180 180 0 0 1 360 0" fill="none" stroke="currentColor" strokeOpacity=".16" strokeWidth="22" strokeLinecap="round" />
           <path d="M20 200A180 180 0 0 1 110 44.1" fill="none" stroke="currentColor" strokeWidth="22" strokeLinecap="round" />
           <circle cx="110" cy="44.1" r="20" fill="#fff" stroke="currentColor" strokeWidth="7" />

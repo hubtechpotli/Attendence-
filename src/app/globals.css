@@ -114,6 +114,12 @@
 @utility highlight { background: linear-gradient(112deg, var(--accent) 0 52%, color-mix(in oklab, var(--accent-warm) 62%, var(--accent)) 68%, var(--accent) 86%); color: var(--on-accent); border-radius: var(--radius-card); }
 @utility hatch { background-image: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, currentColor 14%, transparent) 4px 5px); }
 
+/* Native pickers need the room their padding would take on small phones. */
+@layer base { input:is([type=date], [type=time]) { padding-inline: 12px !important; font-size: 15px; } }
+
+/* Grid children may shrink, so a scrolling row never widens the page. */
+@layer base { .grid > *, .flex > .card { min-width: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
