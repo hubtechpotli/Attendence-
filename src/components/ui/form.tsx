@@ -18,7 +18,7 @@ export function Field({ label, error, hint, children, className }: { label: stri
 export const Input = ({ className, ...p }: ComponentProps<"input">) => <input className={cn(control, "h-12", className)} {...p} />;
 export const Textarea = ({ className, ...p }: ComponentProps<"textarea">) => <textarea rows={3} className={cn(control, "min-h-24 resize-y py-3", className)} {...p} />;
 export const Select = ({ className, ...p }: ComponentProps<"select">) => (
-  <select className={cn(control, "h-12 appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%228%22 fill=%22none%22 stroke=%22%23808893%22 stroke-width=%222%22 stroke-linecap=%22round%22><path d=%22M1 1.5 6 6.5l5-5%22/></svg>')] bg-[position:right_1rem_center] bg-no-repeat pr-10", className)} {...p} />
+  <select className={cn(control, "select-arrow h-12 appearance-none pr-10", className)} {...p} />
 );
 
 export function Switch({ checked, onChange, label, hint, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string; disabled?: boolean }) {

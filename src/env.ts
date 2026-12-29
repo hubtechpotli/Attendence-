@@ -33,3 +33,9 @@ export function env(): Env {
   }
   return (cached = r.data);
 }
+
+/** True only on a developer machine. A deployed app has a public address, so test helpers can never run there. */
+export function isLocal() {
+  const url = env().BETTER_AUTH_URL;
+  return !process.env.RENDER && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/.test(url);
+}

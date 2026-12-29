@@ -5,20 +5,28 @@ import { attendanceDays, regularisationRequests, users } from "@/db/schema";
 import { checkInWindow, resolveDay } from "@/domain/attendance";
 import { can } from "@/domain/roles";
 import { formatDate, formatHM, hmToSeconds, istDate, istInstant, istSeconds } from "@/domain/time";
-import { clockInSchema, dateStr, id, reasonSchema, setDaySchema, uuid } from "@/lib/validation";
+import { checkInExtrasSchema, dateStr, id, reasonSchema, setDaySchema, uuid } from "@/lib/validation";
 import { runAction } from "@/server/action";
 import { now as clock } from "@/server/clock";
 import { UserError } from "@/server/errors";
-import { checkIn, checkOut } from "@/server/services/attendance";
+import { addCheckInExtras, checkIn, checkOut } from "@/server/services/attendance";
 import { clearDay, loadDays, writeDay } from "@/server/services/days";
 import { adminIds, notify } from "@/server/services/notify";
 import { readSettings } from "@/server/services/settings";
 
-export async function clockIn(raw: unknown) {
-  return runAction(clockInSchema, raw, (v) => v.tracksAttendance, async ({ input, viewer, tx, ip, userAgent, audit }) => {
-    const { row, repeated } = await checkIn(tx, viewer.id, { ip, userAgent, geo: input.geo, selfieFileId: input.selfieFileId });
-    if (!repeated) await audit({ action: "attendance.check_in", entity: "attendance", entityId: row.id, summary: `${viewer.name} clocked in (${row.status})`, after: { status: row.status, outsideOffice: row.outsideOffice } });
+export async function clockIn() {
+  return runAction(z.undefined(), undefined, (v) => v.tracksAttendance, async ({ viewer, tx, ip, userAgent, audit }) => {
+    const { row, repeated } = await checkIn(tx, viewer.id, { ip, userAgent });
+    if (!repeated) await audit({ action: "attendance.check_in", entity: "attendance", entityId: row.id, summary: `${viewer.name} clocked in (${row.status})`, after: { status: row.status } });
     return { status: row.status, checkInAt: row.checkInAt!.toISOString() };
+  });
+}
+
+export async function attachToCheckIn(raw: unknown) {
+  return runAction(checkInExtrasSchema, raw, (v) => v.tracksAttendance, async ({ input, viewer, tx, audit }) => {
+    const row = await addCheckInExtras(tx, viewer.id, input);
+    if (row) await audit({ action: "attendance.check_in_details", entity: "attendance", entityId: row.id, summary: `${viewer.name} added ${[input.geo && "location", input.selfieFileId && "a selfie"].filter(Boolean).join(" and ")} to the check-in`, after: { outsideOffice: row.outsideOffice } });
+    return null;
   });
 }
 

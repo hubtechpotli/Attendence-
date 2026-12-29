@@ -7,7 +7,7 @@ import { Resend } from "resend";
 import { db } from "@/db";
 import { settings } from "@/db/schema";
 import { subjects, type TemplateName, type TemplateProps, templates } from "@/emails/templates";
-import { env } from "@/env";
+import { env, isLocal } from "@/env";
 
 let client: Resend | null = null;
 
@@ -27,7 +27,7 @@ export async function sendEmail<K extends TemplateName>(mail: { to: string; temp
   if (e.EMAIL_TRANSPORT === "log") {
     const text = await render(element, { plainText: true });
     console.info(`\n--- email to ${mail.to}: ${subject}\n${text}\n---`);
-    if (e.NODE_ENV !== "production") {
+    if (isLocal()) {
       await appendFile(process.env.HAZRI_OUTBOX ?? ".dev-outbox.jsonl", `${JSON.stringify({ to: mail.to, template: mail.template, subject, props: mail.props, attachments: mail.attachments?.map((a) => a.filename) })}\n`);
     }
     return;

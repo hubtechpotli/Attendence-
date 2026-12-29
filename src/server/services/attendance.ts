@@ -1,7 +1,7 @@
 import "server-only";
 import { and, eq } from "drizzle-orm";
 import type { Tx } from "@/db";
-import { attendanceDays, holidays, leaveLedger, users } from "@/db/schema";
+import { attendanceDays, files, holidays, leaveLedger, users } from "@/db/schema";
 import { checkInWindow, classifyCheckIn, dayKind, isEmployedOn, isOutsideOffice } from "@/domain/attendance";
 import { formatHM, istDate } from "@/domain/time";
 import { now as clock } from "../clock";
@@ -12,8 +12,6 @@ import { readSettings } from "./settings";
 export interface CheckInMeta {
   ip: string;
   userAgent: string;
-  geo: { lat: number; lng: number; accuracy: number } | null;
-  selfieFileId: string | null;
 }
 
 /** Safe to call twice: the second tap returns the first check-in. */
@@ -34,7 +32,6 @@ export async function checkIn(tx: Tx, userId: string, meta: CheckInMeta) {
   if (win === "before") throw new UserError(`Check-in opens at ${formatHM(s.checkInOpen)}.`);
   if (win === "closed") throw new UserError(`Check-in closed at ${formatHM(s.checkInClose)}. You can still ask your admin to add today.`);
   if (existing && (existing.status === "paid_leave" || existing.status === "unpaid_leave")) throw new UserError("You are on approved leave today. Ask your admin to cancel it if you are working.");
-  if (s.selfieAtCheckIn && !meta.selfieFileId) throw new UserError("Take a selfie to check in.");
 
   const hols = await tx.select().from(holidays).where(eq(holidays.date, date));
   const kind = dayKind(date, s, hols, user.teamId);
@@ -48,11 +45,6 @@ export async function checkIn(tx: Tx, userId: string, meta: CheckInMeta) {
     checkInAt: now,
     ip: meta.ip,
     userAgent: meta.userAgent.slice(0, 400),
-    lat: meta.geo?.lat ?? null,
-    lng: meta.geo?.lng ?? null,
-    accuracy: meta.geo?.accuracy ?? null,
-    outsideOffice: isOutsideOffice(meta.geo, s),
-    selfieFileId: meta.selfieFileId,
     source: existing?.source ?? ("self" as const),
     updatedAt: new Date(),
   };
@@ -61,6 +53,29 @@ export async function checkIn(tx: Tx, userId: string, meta: CheckInMeta) {
     await tx.insert(leaveLedger).values({ userId, period: date.slice(0, 7), bucket: "comp_off", delta: 1, ref: `comp:${date}`, note: "Worked on a day off" }).onConflictDoNothing();
   }
   return { row, repeated: false };
+}
+
+export interface CheckInExtras {
+  geo: { lat: number; lng: number; accuracy: number } | null;
+  selfieFileId: string | null;
+}
+
+/** Location and selfie arrive after the check-in, so a slow GPS never costs anyone time. Each can be added once, soon after. */
+export async function addCheckInExtras(tx: Tx, userId: string, x: CheckInExtras) {
+  const now = clock();
+  const s = await readSettings(tx);
+  const where = and(eq(attendanceDays.userId, userId), eq(attendanceDays.date, istDate(now)));
+  const [row] = await tx.select().from(attendanceDays).where(where).for("update");
+  if (!row?.checkInAt || now.getTime() - row.checkInAt.getTime() > 15 * 60_000) return null;
+  const geo = s.locationCapture && row.lat === null ? x.geo : null;
+  let selfieFileId: string | null = null;
+  if (s.selfieAtCheckIn && !row.selfieFileId && x.selfieFileId) {
+    const [file] = await tx.select({ id: files.id }).from(files).where(and(eq(files.id, x.selfieFileId), eq(files.ownerId, userId), eq(files.kind, "selfie")));
+    selfieFileId = file?.id ?? null;
+  }
+  if (!geo && !selfieFileId) return null;
+  const [updated] = await tx.update(attendanceDays).set({ ...(geo && { ...geo, outsideOffice: isOutsideOffice(geo, s) }), ...(selfieFileId && { selfieFileId }), updatedAt: new Date() }).where(where).returning();
+  return updated;
 }
 
 export async function checkOut(tx: Tx, userId: string) {

@@ -28,20 +28,21 @@ export function PayrollSheet({ month, rows, final }: { month: string; rows: PayR
   const [picked, setPicked] = useState<string[]>([]);
   const row = rows.find((r) => r.userId === openId);
   const unpaid = rows.filter((r) => r.slip && !r.slip.paidOn);
+  const picking = final && unpaid.length > 0;
   const num = "tnum px-3 text-right whitespace-nowrap";
   return (
     <>
       <Card className="overflow-hidden p-2 sm:p-3">
         <div className="hidden overflow-x-auto lg:block">
           <table className="w-full">
-            <thead><tr className="text-[13px] text-muted">{final && <th className="w-10" />}<th scope="col" className="px-3 py-3 text-left font-medium">Name</th>{["Salary", "Per day", "Payable days", "Earned", "Extra", "Deductions", "Net pay"].map((h) => <th key={h} scope="col" className="px-3 py-3 text-right font-medium">{h}</th>)}<th /></tr></thead>
+            <thead><tr className="text-[13px] text-muted">{picking && <th className="w-10" />}<th scope="col" className="px-3 py-3 text-left font-medium">Name</th>{["Salary", "Per day", "Payable days", "Earned", "Extra", "Deductions", "Net pay"].map((h) => <th key={h} scope="col" className="px-3 py-3 text-right font-medium">{h}</th>)}<th /></tr></thead>
             <tbody>
               {rows.map((r) => {
                 const x = r.result;
                 return (
                   <tr key={r.userId} className="border-t border-line hover:bg-surface-2">
-                    {final && <td className="pl-3">{r.slip && !r.slip.paidOn && <Pick on={picked.includes(r.slip.id)} name={r.name} toggle={() => setPicked((p) => (p.includes(r.slip!.id) ? p.filter((i) => i !== r.slip!.id) : [...p, r.slip!.id]))} />}</td>}
-                    <th scope="row" className="px-3 py-3 text-left font-medium"><button type="button" onClick={() => setOpenId(r.userId)} className="flex min-h-11 items-center gap-3 text-left"><Avatar name={r.name} image={r.image} size={36} /><span>{r.name}<span className="block text-[13px] font-normal text-muted">{r.team ?? "No team"}</span></span></button></th>
+                    {picking && <td className="pl-3">{r.slip && !r.slip.paidOn && <Pick on={picked.includes(r.slip.id)} name={r.name} toggle={() => setPicked((p) => (p.includes(r.slip!.id) ? p.filter((i) => i !== r.slip!.id) : [...p, r.slip!.id]))} />}</td>}
+                    <th scope="row" className="px-3 py-3 text-left font-medium"><button type="button" onClick={() => setOpenId(r.userId)} className="flex min-h-11 items-center gap-3 text-left"><Avatar name={r.name} image={r.image} size={36} /><span className="whitespace-nowrap">{r.name}<span className="block text-[13px] font-normal text-muted">{r.team ?? "No team"}</span></span></button></th>
                     <td className={num}>{x.monthlyPaise ? formatPaise(x.monthlyPaise) : <Pill tone="red">Not set</Pill>}</td><td className={num}>{formatPaise(x.perDayPaise)}</td><td className={num}>{x.payableDays} / {x.daysInMonth}</td><td className={num}>{formatPaise(x.grossPaise)}</td>
                     <td className={num}>{formatPaise(x.extraDayPaise + x.bonusPaise)}</td><td className={num}>{formatPaise(x.latePenaltyPaise + x.advancePaise + x.otherDeductionPaise)}</td><td className={cn(num, "text-lg font-semibold")}>{formatPaise(x.netPaise)}</td>
                     <td className="px-3 text-right">{r.slip && <Pill tone={r.slip.paidOn ? "green" : "amber"}>{r.slip.paidOn ? "Paid" : "To pay"}</Pill>}</td>

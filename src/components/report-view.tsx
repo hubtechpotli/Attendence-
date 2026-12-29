@@ -23,7 +23,7 @@ export function ReportItems({ items, notes, noBrand = "No brand" }: { items: Rep
                     {i.note && <span className="block text-[13px] text-muted">{i.note}</span>}
                     {(i.proofUrl || i.proofFileId) && (
                       <span className="flex flex-wrap gap-x-4 text-[13px]">
-                        {i.proofUrl && <a href={i.proofUrl} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex min-h-8 items-center gap-1 underline underline-offset-4"><ExternalLink className="size-3.5" /> Link</a>}
+                        {i.proofUrl && <a href={i.proofUrl} target="_blank" rel="noopener noreferrer nofollow" className="-my-1 inline-flex min-h-11 items-center gap-1 underline underline-offset-4"><ExternalLink className="size-3.5" /> Link</a>}
                         {i.proofFileId && <a href={`/api/files/${i.proofFileId}`} target="_blank" className="inline-flex min-h-8 items-center gap-1 underline underline-offset-4"><ImageIcon className="size-3.5" /> Screenshot</a>}
                       </span>
                     )}

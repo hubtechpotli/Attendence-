@@ -19,6 +19,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
   const v = await requireAdmin();
   const q = await readParams(searchParams, clock());
   const text = q.get("q"), actor = q.get("actor"), entity = q.get("entity"), from = q.date("from"), to = q.date("to");
+  const filtered = !!(text || actor || entity || from || to);
   const like = text && `%${text.replace(/[\\%_]/g, "\\$&")}%`;
   // Salary entries stay with people who may see salaries.
   const money = can.salary(v) ? undefined : notInArray(auditLogs.entity, ["salary", "payroll"]);
@@ -32,7 +33,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
     <>
       <PageHeader title="Audit log" hint="Every change, who made it, and what it was before." />
       <div className="mb-3 space-y-2"><AuditSearch initial={text ?? ""} /><Filters defs={[{ key: "actor", label: "Anyone", options: opts(actors) }, { key: "entity", label: "Everything", options: opts(entities) }, { key: "from", label: "From", type: "date" }, { key: "to", label: "To", type: "date" }]} /></div>
-      {!rows.length ? <Card><EmptyState title="No matching entries">Try fewer words, or clear a filter.</EmptyState></Card> : (
+      {!rows.length ? <Card><EmptyState title={filtered ? "No matching entries" : "Nothing logged yet"}>{filtered ? "Try fewer words, or clear a filter." : "Changes to attendance, pay, people and settings will be listed here."}</EmptyState></Card> : (
         <Card>
           <ul className="divide-y divide-line">
             {rows.slice(0, SIZE).map((r) => (

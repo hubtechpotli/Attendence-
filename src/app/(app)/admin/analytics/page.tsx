@@ -41,7 +41,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Se
                   <Link href={`/admin/employees/${p.id}?month=${q.month}`} className="press flex min-h-16 items-center gap-3 rounded-[20px] py-2 hover:bg-surface-2">
                     {settings.leaderboardEnabled && <span className={`tnum flex size-9 shrink-0 items-center justify-center rounded-full font-semibold ${i === 0 ? "bg-accent text-on-accent" : "text-muted"}`}>{i + 1}</span>}
                     <Avatar name={p.name} image={p.image} />
-                    <span className="min-w-0 flex-1"><span className="block truncate font-medium">{p.name}</span><span className="tnum block text-[13px] text-muted">{p.rate === null ? "No working days" : `${p.rate}% attendance`}{p.late > 0 && `, ${p.late} late`}{p.missingReports > 0 && `, ${p.missingReports} reports missing`}</span></span>
+                    <span className="min-w-0 flex-1"><span className="block truncate font-medium">{p.name}</span><span className="tnum block text-[13px] text-muted">{p.rate === null ? "No working days" : `${p.rate}% attendance`}{p.late > 0 && `, ${p.late} late`}{p.missingReports > 0 && `, ${p.missingReports} ${p.missingReports === 1 ? "report" : "reports"} missing`}</span></span>
                     <span className="tnum text-right"><span className="block text-xl font-semibold">{p.output.toLocaleString("en-IN")}</span><span className="block text-[13px] text-muted">items</span></span>
                   </Link>
                 </li>

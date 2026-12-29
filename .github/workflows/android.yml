@@ -1,0 +1,51 @@
+name: Android app
+
+# Run it from the Actions tab. The APK is attached to the run as a download.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Address of your live app, for example https://hazri.onrender.com
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      HAZRI_APP_URL: ${{ inputs.url }}
+      HAZRI_VERSION_CODE: ${{ github.run_number }}
+      SIGNED: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx cap sync android
+      - name: Build signed release
+        if: env.SIGNED == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          HAZRI_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          HAZRI_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/hazri.jks"
+          cd android && chmod +x gradlew
+          HAZRI_KEYSTORE="$RUNNER_TEMP/hazri.jks" ./gradlew assembleRelease bundleRelease --no-daemon
+      - name: Build test APK
+        if: env.SIGNED != 'true'
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v5
+        with:
+          name: hazri-android
+          path: |
+            android/app/build/outputs/apk/**/*.apk
+            android/app/build/outputs/bundle/**/*.aab

@@ -10,7 +10,7 @@ const security = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  serverExternalPackages: ["pg", "exceljs", "@react-pdf/renderer", "web-push"],
+  serverExternalPackages: ["pg", "exceljs", "@react-pdf/renderer"],
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
   turbopack: {
     root: __dirname,

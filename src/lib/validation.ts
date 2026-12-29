@@ -11,7 +11,8 @@ export const uuid = z.uuid();
 const hm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Enter a time");
 const nullableText = (max: number) => z.string().trim().max(max).transform((s) => s || null).nullable().default(null);
 
-export const clockInSchema = z.object({
+/** Sent just after a check-in. It can never change the time or the status. */
+export const checkInExtrasSchema = z.object({
   geo: z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180), accuracy: z.number().min(0).max(1e6) }).nullable().default(null),
   selfieFileId: uuid.nullable().default(null),
 });

@@ -83,7 +83,8 @@ async function demo(ownerId: string) {
   if ((await db.select().from(t.users).where(inArray(t.users.email, emails))).length) return console.log("Demo people are already here.");
   const password = process.env.SEED_DEMO_PASSWORD || randomBytes(9).toString("base64url");
 
-  const now = new Date();
+  // Tests pin the day; otherwise history runs up to right now.
+  const now = process.env.SEED_NOW ? new Date(process.env.SEED_NOW) : new Date();
   const today = istDate(now), month = monthOf(today);
   const first = addMonths(month, -2), last = addMonths(month, -1), start = monthStart(first);
   const teams = await db.select().from(t.teams), brands = await db.select().from(t.brands), activities = await db.select().from(t.activityTypes);

@@ -2,7 +2,7 @@
 import { Camera, Check, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { clockIn, clockOut, requestRegularisation } from "@/actions/attendance";
+import { attachToCheckIn, clockIn, clockOut, requestRegularisation } from "@/actions/attendance";
 import { Button } from "@/components/ui/button";
 import { Field, Textarea } from "@/components/ui/form";
 import { HighlightCard } from "@/components/ui/kit";
@@ -64,14 +64,24 @@ export function TodayCard(props: TodayProps) {
   const doClockIn = (photo: File | null) => {
     setGuess({ checkInAt: now.toISOString(), status: classifyCheckIn(now, day.kind, s).status });
     navigator.vibrate?.(12);
-    act(
-      async () => {
-        const [geo, up] = await Promise.all([s.locationCapture ? locate() : null, photo ? uploadPhoto(photo, "selfie") : null]);
-        if (up && !up.ok) return up;
-        return clockIn({ geo, selfieFileId: up?.ok ? up.data.id : null });
+    act(clockIn, {
+      onOk: (d) => {
+        setGuess({ checkInAt: d.checkInAt, status: d.status });
+        router.refresh();
+        void addExtras(photo);
       },
-      { onOk: (d) => { setGuess({ checkInAt: d.checkInAt, status: d.status }); router.refresh(); }, onFail: () => setGuess(null) },
-    );
+      onFail: () => setGuess(null),
+    });
+  };
+  // The time is already saved, so a slow GPS or upload costs nothing and a failure is not an error.
+  const addExtras = async (photo: File | null) => {
+    try {
+      const [geo, up] = await Promise.all([s.locationCapture ? locate() : null, photo ? uploadPhoto(photo, "selfie") : null]);
+      const selfieFileId = up?.ok ? up.data.id : null;
+      if (geo || selfieFileId) await attachToCheckIn({ geo, selfieFileId });
+    } catch {
+      // the check-in stands without them
+    }
   };
   const doClockOut = () => {
     setGuess({ ...guess, checkOutAt: now.toISOString(), autoOut: false });
@@ -109,7 +119,7 @@ export function TodayCard(props: TodayProps) {
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex size-12 shrink-0 animate-rise items-center justify-center rounded-full bg-on-accent text-accent"><Check className="size-6" strokeWidth={2.6} /></span>
               <div className="min-w-0">
-                <p className="text-lg leading-tight font-semibold">{t(`status.${day.status}`)}</p>
+                <p className="text-lg leading-tight font-semibold">{busy && !props.day.checkInAt ? t("home.clockingIn") : t(`status.${day.status}`)}</p>
                 <p className="tnum text-on-accent-muted">{t("home.inSince", { time: formatTime(inAt, locale) })}{outAt && !day.autoOut && <><br />{t("home.outAt", { time: formatTime(outAt, locale) })}</>}</p>
               </div>
             </div>
@@ -124,6 +134,7 @@ export function TodayCard(props: TodayProps) {
                   {s.selfieAtCheckIn && <Camera />} {t("home.clockIn")}
                 </Button>
                 <input ref={selfie} type="file" accept="image/*" capture="user" className="hidden" aria-label={t("home.selfie")} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) doClockIn(f); }} />
+                {s.selfieAtCheckIn && <button type="button" onClick={() => doClockIn(null)} className="mt-1 min-h-11 w-full font-medium underline underline-offset-4 md:w-auto">{t("home.selfieSkip")}</button>}
                 <p className="mt-3 text-center text-[13px] text-on-accent-muted md:text-left">{dayOff ? t("home.dayOffWork") : s.selfieAtCheckIn ? t("home.selfie") : s.locationCapture ? t("home.locationNote") : null}</p>
               </>
             )}

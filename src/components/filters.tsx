@@ -27,7 +27,7 @@ export function Filters({ defs, className }: { defs: FilterDef[]; className?: st
         return d.type === "date" ? (
           <label key={d.key} className={cn(cls, "flex items-center gap-2")}><span className="text-[13px]">{d.label}</span><input type="date" value={value} onChange={(e) => e.target.value && set(d.key, e.target.value)} className="bg-transparent text-ink" /></label>
         ) : (
-          <select key={d.key} aria-label={d.label} value={value} onChange={(e) => set(d.key, e.target.value)} className={cn(cls, "max-w-52")}>
+          <select key={d.key} aria-label={d.label} value={value} onChange={(e) => set(d.key, e.target.value)} className={cn(cls, "select-arrow max-w-52 appearance-none pr-9")}>
             <option value="">{d.label}</option>
             {d.options!.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>

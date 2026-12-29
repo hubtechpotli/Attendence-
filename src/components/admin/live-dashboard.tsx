@@ -61,7 +61,7 @@ function Live({ initial, admin }: { initial: LiveToday; admin: boolean }) {
       {admin && d.pending.leave + d.pending.regularisation > 0 && (
         <Link href="/admin/requests" className="card press flex min-h-16 items-center gap-3 px-5 py-3 hover:bg-surface-2">
           <span className="tnum flex size-9 items-center justify-center rounded-full bg-red font-semibold text-white">{d.pending.leave + d.pending.regularisation}</span>
-          <span className="flex-1 font-medium">{[d.pending.leave && `${d.pending.leave} leave`, d.pending.regularisation && `${d.pending.regularisation} missed check-in`].filter(Boolean).join(" and ")} waiting for you</span>
+          <span className="flex-1 font-medium">{[d.pending.leave && `${d.pending.leave} leave ${d.pending.leave === 1 ? "request" : "requests"}`, d.pending.regularisation && `${d.pending.regularisation} missed ${d.pending.regularisation === 1 ? "check-in" : "check-ins"}`].filter(Boolean).join(" and ")} waiting for you</span>
           <ChevronRight className="size-5 text-muted" />
         </Link>
       )}

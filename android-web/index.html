@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>You are offline</title>
+<style>
+:root{color-scheme:light dark;--bg:#e9ecef;--s:#fff;--i:#0e0e10;--m:#5c6370}@media(prefers-color-scheme:dark){:root{--bg:#0f1113;--s:#1a1d20;--i:#f3f4f6;--m:#a3a9b3}}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--i);font:16px/1.5 system-ui,sans-serif;padding:16px;box-sizing:border-box}
+main{background:var(--s);border-radius:28px;padding:32px;max-width:340px}h1{font-size:24px;line-height:1.2;margin:20px 0 8px}p{margin:0 0 24px;color:var(--m)}
+button{all:unset;box-sizing:border-box;width:100%;text-align:center;background:var(--i);color:var(--s);border-radius:99px;padding:14px;font-weight:600;cursor:pointer}button:focus-visible{outline:3px solid #2f6fed;outline-offset:3px}
+</style>
+<main><img src="icon.svg" alt="" width="52" height="52"><h1>You are offline</h1><p>Check-in needs a connection so the time is right. Reconnect, then try again.</p><button onclick="history.length>1?history.back():location.reload()">Try again</button></main>
+</html>
