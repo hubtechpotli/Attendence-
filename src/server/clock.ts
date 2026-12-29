@@ -7,7 +7,7 @@ import { isLocal } from "@/env";
  * cutoffs can be tested; a deployed app ignores it completely.
  */
 export function now(): Date {
-  const file = process.env.HAZRI_CLOCK_FILE;
+  const file = process.env.DAYROLL_CLOCK_FILE;
   if (isLocal() && file) {
     try {
       const target = Date.parse(readFileSync(file, "utf8").trim());

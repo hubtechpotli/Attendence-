@@ -13,18 +13,18 @@ export async function signIn(page: Page, email: string) {
   await page.locator("button[type=submit]").click();
 }
 export async function signInEmployee(page: Page, name: string) {
-  await signIn(page, `${name}@demo.hazri.test`);
+  await signIn(page, `${name}@demo.dayroll.test`);
   await expect(page).toHaveURL(/\/home$/);
 }
 /** Admins always need the emailed code as well as the password. */
 export async function signInOwner(page: Page) {
-  const codes = () => outbox().filter((m) => m.template === "code" && m.to === "owner@hazri.test");
+  const codes = () => outbox().filter((m) => m.template === "code" && m.to === "owner@dayroll.test");
   const before = codes().length;
-  await signIn(page, "owner@hazri.test");
+  await signIn(page, "owner@dayroll.test");
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
   await page.goto("/admin");
   await expect(page, "the password alone must not open the admin area").toHaveURL(/\/login/);
-  await signIn(page, "owner@hazri.test");
+  await signIn(page, "owner@dayroll.test");
   await expect.poll(() => codes().length).toBeGreaterThan(before + 1);
   await page.locator("input[name=code]").fill(codes().at(-1)!.props.code);
   await page.locator("button[type=submit]").click();

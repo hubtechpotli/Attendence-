@@ -97,7 +97,7 @@ export function LoginForm({ notice }: { notice: string | null }) {
         <button type="button" onClick={back} className="-ml-1 mb-4 min-h-11 rounded-full px-1 text-sm text-muted hover:text-ink">← Start again</button>
         <h1 className="text-[28px] leading-tight">{title}</h1>
         <p className="mt-2 mb-6 text-muted">
-          {step === "code" || method === "otp" ? <>We sent a 6-digit code to <span className="text-ink">{email.trim()}</span>. It works for 10 minutes.</> : method === "totp" ? "Enter the 6-digit code shown for Hazri." : "Enter one of the codes you saved when you set up your authenticator."}
+          {step === "code" || method === "otp" ? <>We sent a 6-digit code to <span className="text-ink">{email.trim()}</span>. It works for 10 minutes.</> : method === "totp" ? "Enter the 6-digit code shown for DayRoll." : "Enter one of the codes you saved when you set up your authenticator."}
         </p>
         <CodeForm key={`${step}-${method}`} backup={step === "second" && method === "backup"} busy={busy} error={error} onSubmit={verify}>
           {step === "second" && (

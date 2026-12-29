@@ -2,15 +2,15 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "./schema";
 
-const g = globalThis as unknown as { __hazriPool?: Pool };
+const g = globalThis as unknown as { __dayrollPool?: Pool };
 
 function pool() {
-  if (!g.__hazriPool) {
+  if (!g.__dayrollPool) {
     const url = process.env.DATABASE_URL ?? "postgres://invalid";
-    g.__hazriPool = new Pool({ connectionString: url, max: 10, ssl: /render\.com/.test(url) ? { rejectUnauthorized: false } : undefined });
-    g.__hazriPool.on("error", (e) => console.error("Idle database client error", e.message));
+    g.__dayrollPool = new Pool({ connectionString: url, max: 10, ssl: /render\.com/.test(url) ? { rejectUnauthorized: false } : undefined });
+    g.__dayrollPool.on("error", (e) => console.error("Idle database client error", e.message));
   }
-  return g.__hazriPool;
+  return g.__dayrollPool;
 }
 
 export const db = drizzle({ client: pool(), schema });

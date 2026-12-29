@@ -9,7 +9,7 @@ const schema = z
     /** "resend" sends real email. "log" prints it to the server log, for local work and first setup. */
     EMAIL_TRANSPORT: z.enum(["resend", "log"]).default("resend"),
     RESEND_API_KEY: z.string().optional(),
-    EMAIL_FROM: z.string().default("Hazri <onboarding@resend.dev>"),
+    EMAIL_FROM: z.string().default("DayRoll <onboarding@resend.dev>"),
     CRON_SECRET: z.string().min(16),
     VAPID_PUBLIC_KEY: z.string().optional(),
     VAPID_PRIVATE_KEY: z.string().optional(),
@@ -29,7 +29,7 @@ export function env(): Env {
   const r = schema.safeParse(raw);
   if (!r.success) {
     const lines = r.error.issues.map((i) => `  - ${i.path.join(".")} ${i.message}`).join("\n");
-    throw new Error(`Hazri cannot start. Fix these environment variables:\n${lines}`);
+    throw new Error(`DayRoll cannot start. Fix these environment variables:\n${lines}`);
   }
   return (cached = r.data);
 }

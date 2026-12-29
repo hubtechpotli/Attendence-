@@ -9,7 +9,7 @@ import { generateVAPIDKeys } from "web-push";
  * The database is E2E_DATABASE_URL, or your DATABASE_URL with "_test" added to the name.
  */
 const tmp = path.join(__dirname, "tests/e2e/.tmp");
-const url = new URL(process.env.E2E_DATABASE_URL || process.env.DATABASE_URL || "postgres://postgres@127.0.0.1:5432/hazri");
+const url = new URL(process.env.E2E_DATABASE_URL || process.env.DATABASE_URL || "postgres://postgres@127.0.0.1:5432/dayroll");
 if (!url.pathname.endsWith("_test")) url.pathname += "_test";
 
 const port = 3100;
@@ -27,10 +27,10 @@ const env = {
   BETTER_AUTH_SECRET: randomBytes(32).toString("base64url"),
   CRON_SECRET: randomBytes(24).toString("base64url"),
   EMAIL_TRANSPORT: "log",
-  HAZRI_CLOCK_FILE: path.join(tmp, "clock.txt"),
-  HAZRI_OUTBOX: path.join(tmp, "outbox.jsonl"),
+  DAYROLL_CLOCK_FILE: path.join(tmp, "clock.txt"),
+  DAYROLL_OUTBOX: path.join(tmp, "outbox.jsonl"),
   SEED_NOW: "2026-12-01T09:00:00+05:30",
-  SEED_ADMIN_EMAIL: "owner@hazri.test",
+  SEED_ADMIN_EMAIL: "owner@dayroll.test",
   SEED_ADMIN_PASSWORD: process.env.E2E_PASSWORD,
   SEED_DEMO_PASSWORD: process.env.E2E_PASSWORD,
 };

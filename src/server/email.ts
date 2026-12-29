@@ -28,7 +28,7 @@ export async function sendEmail<K extends TemplateName>(mail: { to: string; temp
     const text = await render(element, { plainText: true });
     console.info(`\n--- email to ${mail.to}: ${subject}\n${text}\n---`);
     if (isLocal()) {
-      await appendFile(process.env.HAZRI_OUTBOX ?? ".dev-outbox.jsonl", `${JSON.stringify({ to: mail.to, template: mail.template, subject, props: mail.props, attachments: mail.attachments?.map((a) => a.filename) })}\n`);
+      await appendFile(process.env.DAYROLL_OUTBOX ?? ".dev-outbox.jsonl", `${JSON.stringify({ to: mail.to, template: mail.template, subject, props: mail.props, attachments: mail.attachments?.map((a) => a.filename) })}\n`);
     }
     return;
   }

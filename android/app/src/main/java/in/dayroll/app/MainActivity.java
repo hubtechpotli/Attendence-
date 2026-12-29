@@ -1,4 +1,4 @@
-package in.hazri.app;
+package in.dayroll.app;
 
 import com.getcapacitor.BridgeActivity;
 

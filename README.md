@@ -1,4 +1,4 @@
-# Hazri
+# DayRoll
 
 Attendance, daily work reports and payroll for a small team. Phone first, works on desktop, installs as an app.
 
@@ -22,7 +22,7 @@ npm run dev
 
 Open http://localhost:3000 and sign in with `SEED_ADMIN_EMAIL`. Admins always enter a second code. With `EMAIL_TRANSPORT=log` that code is printed in the terminal.
 
-`--demo` adds six people with two months of history. **Do not use it on the live database.** Their emails look like `priya@demo.hazri.test`.
+`--demo` adds six people with two months of history. **Do not use it on the live database.** Their emails look like `priya@demo.dayroll.test`.
 
 | Command | What it does |
 | --- | --- |
@@ -33,7 +33,7 @@ Open http://localhost:3000 and sign in with `SEED_ADMIN_EMAIL`. Admins always en
 | `npm run vapid` | Makes keys for phone notifications |
 
 Browser tests need Chromium: run `npx playwright install chromium` once, or set `PLAYWRIGHT_CHROMIUM` to an existing one.
-To try cutoffs by hand, put a time such as `2026-12-01T10:20:00+05:30` in a file and set `HAZRI_CLOCK_FILE` to its path. This works on localhost only.
+To try cutoffs by hand, put a time such as `2026-12-01T10:20:00+05:30` in a file and set `DAYROLL_CLOCK_FILE` to its path. This works on localhost only.
 
 ## Put it live on Render
 
@@ -45,7 +45,7 @@ To try cutoffs by hand, put a time such as `2026-12-01T10:20:00+05:30` in a file
    | Name | Value |
    | --- | --- |
    | `RESEND_API_KEY` | From Resend, see below |
-   | `EMAIL_FROM` | `Hazri <attendance@yourdomain.com>` |
+   | `EMAIL_FROM` | `DayRoll <attendance@yourdomain.com>` |
    | `SEED_ADMIN_EMAIL` | Your own email. You need it to receive the sign-in code |
    | `SEED_ADMIN_PASSWORD` | At least 10 characters |
    | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Output of `npm run vapid` |
@@ -92,13 +92,13 @@ curl -X POST -H "Authorization: Bearer $CRON_SECRET" "https://your-address/api/c
 The app is a small shell that opens your live site, so most updates need no new APK.
 
 1. On GitHub open **Actions > Android app > Run workflow** and enter your live address.
-2. When it finishes, download `hazri-android` from the run and install the APK.
+2. When it finishes, download `dayroll-android` from the run and install the APK.
 
 Without signing keys you get a test APK, fine for trying it. For real use make a key once and keep it safe, because updates must use the same one:
 
 ```bash
-keytool -genkey -v -keystore hazri.jks -keyalg RSA -keysize 2048 -validity 10000 -alias hazri
-base64 -w0 hazri.jks
+keytool -genkey -v -keystore dayroll.jks -keyalg RSA -keysize 2048 -validity 10000 -alias dayroll
+base64 -w0 dayroll.jks
 ```
 
 Add three repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_ALIAS`. The next run also makes the `.aab` file for the Play Store.
@@ -110,7 +110,7 @@ Phone notifications work when the site is installed from Chrome (**Add to Home s
 Render keeps continuous backups of paid databases. You can go back up to 3 days on the Hobby workspace plan and 7 days on Pro, from the database's **Recovery** page. Also save your own copy monthly, after finalising payroll:
 
 ```bash
-pg_dump "$EXTERNAL_DATABASE_URL" -Fc -f hazri-2026-12.dump
+pg_dump "$EXTERNAL_DATABASE_URL" -Fc -f dayroll-2026-12.dump
 ```
 
 The Blueprint blocks connections from outside Render. Add your IP address under the database's access control first, and remove it afterwards.

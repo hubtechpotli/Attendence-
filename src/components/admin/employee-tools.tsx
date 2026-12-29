@@ -33,7 +33,7 @@ export function ImportEmployees() {
   return (
     <Sheet open={open} onOpenChange={(o) => { setOpen(o); if (!o) { setRows([]); setError(null); } }} title="Import people" description="Each person gets an invite email. If any row has a mistake, nobody is added." trigger={<Button variant="outline"><FileUp /> Import</Button>}>
       <div className="space-y-4">
-        <a className="inline-flex min-h-11 items-center underline underline-offset-4" download="hazri-people.csv" href={`data:text/csv;charset=utf-8,${encodeURIComponent(SAMPLE)}`}>Download the sample file</a>
+        <a className="inline-flex min-h-11 items-center underline underline-offset-4" download="dayroll-people.csv" href={`data:text/csv;charset=utf-8,${encodeURIComponent(SAMPLE)}`}>Download the sample file</a>
         <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center rounded-input border-2 border-dashed border-line px-4 text-center"><span className="font-medium">Choose a CSV file</span><span className="text-[13px] text-muted">Dates as 2026-01-15, salary per month in rupees</span><input type="file" accept=".csv,text/csv" className="sr-only" onChange={(e) => { read(e.target.files?.[0]); e.target.value = ""; }} /></label>
         {error && <p role="alert" className="text-red-text">{error}</p>}
         {rows.length > 0 && (

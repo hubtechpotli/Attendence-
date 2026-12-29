@@ -2,7 +2,7 @@
 
 You are building a production-ready internal tool for a small Indian company that runs three brands (Matosia Infotech, Khilona Junction, Fibtech). Read this whole file before writing code. Work phase by phase (section 14), commit after each phase, and stop to ask me only when something here is contradictory. Where this file says "default", build it as an admin-editable setting, not a hard-coded value.
 
-Working name: **Hazri** (keep the name in one config constant so it can be changed).
+Working name: **DayRoll** (keep the name in one config constant so it can be changed).
 
 ---
 

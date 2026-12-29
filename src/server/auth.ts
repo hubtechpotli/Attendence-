@@ -50,7 +50,7 @@ function create() {
     }),
     // Employees stay signed in: one year, renewed whenever they use the app.
     session: { expiresIn: YEAR, updateAge: 60 * 60 * 24, cookieCache: { enabled: false } },
-    advanced: { ipAddress: { ipAddressHeaders: ["x-hazri-ip"] }, useSecureCookies: e.BETTER_AUTH_URL.startsWith("https://") },
+    advanced: { ipAddress: { ipAddressHeaders: ["x-dayroll-ip"] }, useSecureCookies: e.BETTER_AUTH_URL.startsWith("https://") },
     emailAndPassword: {
       enabled: true,
       disableSignUp: true,

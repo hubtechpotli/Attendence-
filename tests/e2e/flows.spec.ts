@@ -116,7 +116,7 @@ test("a disabled person is bounced on the very next request", async ({ page, bro
 
   await kabir.goto("/calendar");
   await expect(kabir).toHaveURL(/\/login/);
-  await kabir.getByLabel("Work email").fill("kabir@demo.hazri.test");
+  await kabir.getByLabel("Work email").fill("kabir@demo.dayroll.test");
   await kabir.getByLabel("Password", { exact: true }).fill(process.env.E2E_PASSWORD!);
   await kabir.locator("button[type=submit]").click();
   await expect(kabir.getByRole("alert").first()).toBeVisible();

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Hazri</string>
-    <string name="title_activity_main">Hazri</string>
-    <string name="package_name">in.hazri.app</string>
-    <string name="custom_url_scheme">in.hazri.app</string>
+    <string name="app_name">DayRoll</string>
+    <string name="title_activity_main">DayRoll</string>
+    <string name="package_name">in.dayroll.app</string>
+    <string name="custom_url_scheme">in.dayroll.app</string>
 </resources>

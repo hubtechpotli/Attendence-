@@ -79,7 +79,7 @@ async function demo(ownerId: string) {
     { name: "Kabir Singh", team: "Social Media", role: "employee", title: "Video editor", salary: 28000, late: 0.18, off: 0.04 },
     { name: "Neha Kulkarni", team: "Social Media", role: "employee", title: "Content writer", salary: 22000, late: 0.1, off: 0.03 },
   ] as const;
-  const emails = people.map((p) => `${p.name.split(" ")[0].toLowerCase()}@demo.hazri.test`);
+  const emails = people.map((p) => `${p.name.split(" ")[0].toLowerCase()}@demo.dayroll.test`);
   if ((await db.select().from(t.users).where(inArray(t.users.email, emails))).length) return console.log("Demo people are already here.");
   const password = process.env.SEED_DEMO_PASSWORD || randomBytes(9).toString("base64url");
 

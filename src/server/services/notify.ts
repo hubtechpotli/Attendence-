@@ -19,7 +19,7 @@ export async function notify(userIds: string[], n: { type: NoticeType; title: st
   await sendPush(active.filter((p) => p.notifyPush).map((p) => p.id), n).catch((e) => console.error("Push failed", e)); // never blocks the email
   if (n.email) {
     for (const p of active.filter((x) => x.notifyEmail)) {
-      await sendEmail({ to: p.email, template: "notice", props: { name: p.name.split(" ")[0], title: n.title, body: n.body, url: `${env().BETTER_AUTH_URL}${n.href}`, cta: n.cta ?? "Open Hazri" } }).catch((e) => console.error("Notice email failed", e));
+      await sendEmail({ to: p.email, template: "notice", props: { name: p.name.split(" ")[0], title: n.title, body: n.body, url: `${env().BETTER_AUTH_URL}${n.href}`, cta: n.cta ?? "Open DayRoll" } }).catch((e) => console.error("Notice email failed", e));
     }
   }
 }

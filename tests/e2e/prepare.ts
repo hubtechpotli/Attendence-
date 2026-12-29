@@ -19,11 +19,11 @@ async function main() {
   await db.query("drop schema if exists public cascade; drop schema if exists drizzle cascade; create schema public");
   await db.end();
 
-  const tmp = path.dirname(process.env.HAZRI_CLOCK_FILE!);
+  const tmp = path.dirname(process.env.DAYROLL_CLOCK_FILE!);
   rmSync(tmp, { recursive: true, force: true });
   mkdirSync(tmp, { recursive: true });
-  writeFileSync(process.env.HAZRI_OUTBOX!, "");
-  writeFileSync(process.env.HAZRI_CLOCK_FILE!, process.env.SEED_NOW!);
+  writeFileSync(process.env.DAYROLL_OUTBOX!, "");
+  writeFileSync(process.env.DAYROLL_CLOCK_FILE!, process.env.SEED_NOW!);
   execSync("npm run -s db:migrate && npm run -s db:seed -- --demo", { stdio: "inherit" });
 }
 main().catch((e) => { console.error(e); process.exit(1); });

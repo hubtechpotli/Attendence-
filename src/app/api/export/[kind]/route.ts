@@ -32,7 +32,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ kind: st
   if (kind === "mine") {
     const { days } = await loadDays(db, { start: monthStart(month), end: monthEnd(month), userIds: [v.id] });
     const items = await itemRows({ start: monthStart(month), end: monthEnd(month), userId: v.id });
-    return download(`hazri-${month}`, format, [
+    return download(`dayroll-${month}`, format, [
       { name: "Attendance", columns: [{ header: "Date", width: 12 }, { header: "Status" }, { header: "In" }, { header: "Out" }, { header: "Report missing" }, { header: "Note", width: 40 }], rows: (days.get(v.id) ?? []).filter((d) => d.status !== "upcoming" && d.status !== "none").map((d) => [d.date, d.holiday ?? STATUS_LABEL[d.status], d.row?.checkInAt ? formatTime(d.row.checkInAt) : "", d.row?.checkOutAt ? formatTime(d.row.checkOutAt) : "", d.row?.reportMissing ? "Yes" : "", d.row?.note ?? ""]) },
       itemSheet(items),
     ]);
